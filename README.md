@@ -13,7 +13,7 @@
 [![Grafana](https://img.shields.io/badge/Observability-Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)](https://grafana.com/)
 [![DevSecOps](https://img.shields.io/badge/Security-Trivy%20%7C%20Bandit%20%7C%20Gitleaks-red?style=for-the-badge&logo=shield&logoColor=white)](https://github.com/akashka005/Next-Role)
 
-[Live S3 Portal](http://nextrole-production-assets-5f2fdd8f.s3-website-us-east-1.amazonaws.com) • [Live ALB Ingress](http://nextrole-production-alb-258431559.us-east-1.elb.amazonaws.com) • [Architecture](#-cloud-native-production-architecture) • [DevOps Curriculum](#-university-devops-curriculum-units-i--vi) • [Quickstart](#-local-quickstart)
+[Live S3 Portal](http://nextrole-production-assets-5f2fdd8f.s3-website-us-east-1.amazonaws.com) • [Live ALB Ingress](http://nextrole-production-alb-258431559.us-east-1.elb.amazonaws.com) • [Architecture](#-cloud-native-production-architecture) • [DevOps Engineering](#-devops--production-cloud-engineering-pillars) • [Quickstart](#-local-quickstart)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 **NextRole** is an enterprise-grade Career Intelligence Platform powered by a **6-Agent Autonomous AI Orchestration Engine**. It evaluates candidate engineering profiles against real-time job specifications, projects targeted 90-day learning trajectories, benchmarks technical skill gaps, and synthesizes role-specific interview battlecards with STAR behavioral frameworks.
 
-Beyond its application capabilities, **NextRole is an end-to-end demonstration of production DevOps engineering**, deployed across multi-AZ AWS infrastructure using Infrastructure as Code (Terraform), protected by shift-left DevSecOps gates (Gitleaks, Bandit, Trivy), and monitored via distributed Prometheus and Grafana telemetry.
+Beyond its application capabilities, **NextRole is built upon modern production DevOps engineering**, deployed across multi-AZ AWS infrastructure using Infrastructure as Code (Terraform), protected by shift-left DevSecOps gates (Gitleaks, Bandit, Trivy), and monitored via distributed Prometheus and Grafana telemetry.
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
     Agent6 --> Output[Interactive Dossier & Readiness Score]
 ```
 
-1. **Resume Intake & Extraction Agent**: Ingests multi-format resumes (`PDF`, `DOCX`, `TXT`) using PyMuPDF and python-docx, parsing text while extracting structured skill ontologies.
+1. **Resume Intake & Extraction Agent**: Ingests multi-format resumes (`PDF`, `DOCX`, `TXT`) using PyMuPDF and python-docx, parsing raw text while extracting structured skill ontologies.
 2. **Job Specification Parser Agent**: Deconstructs job listings into hard competencies, behavioral expectations, and organizational context.
 3. **Skill Gap & Fit Matrix Agent**: Performs multi-dimensional comparative matrix evaluations across verified strengths, bridging requirements, and critical gaps.
 4. **90-Day Trajectory Roadmap Agent**: Formulates day-by-day learning milestones with resource roadmaps for rapid role onboarding.
@@ -89,35 +89,35 @@ The platform runs on an enterprise **3-Tier Multi-AZ VPC topology** provisioned 
 
 ---
 
-## 📚 University DevOps Curriculum (Units I – VI)
+## 🛠️ DevOps & Production Cloud Engineering Pillars
 
-NextRole directly demonstrates all 6 core domains of modern DevOps and Cloud Computing:
+NextRole's infrastructure is built around 6 core cloud and reliability engineering pillars:
 
-### 🌐 Unit I: Cloud Infrastructure & Networking
-- **Multi-AZ High Availability**: Deployed across 2 Availability Zones (`us-east-1a` & `us-east-1b`) for 99.99% uptime with zero single point of failure.
+### 🌐 1. High-Availability Cloud Infrastructure & Networking
+- **Multi-AZ Resilience**: Deployed across 2 Availability Zones (`us-east-1a` & `us-east-1b`) for 99.99% uptime with zero single point of failure.
 - **3-Tier Network Isolation**:
   - `Public Subnets (10.0.0.0/24, 10.0.1.0/24)`: Ingress ALB and NAT Gateway.
   - `Private App Subnets (10.0.10.0/24, 10.0.11.0/24)`: ECS Fargate container workloads (`assign_public_ip = false`).
   - `Private DB Subnets (10.0.20.0/24, 10.0.21.0/24)`: Multi-AZ PostgreSQL RDS instances with no internet routing.
 - **Controlled Egress**: Egress NAT Gateway with an Elastic IP allows backend tasks to query Groq LLM APIs securely without public IP exposure.
 
-### 📦 Unit II: Containerization & Infrastructure as Code (IaC)
-- **Containerization**: Multi-stage Docker builds. Frontend compiles React static bundles into a lightweight `nginx:alpine` image; backend packages `python:3.11-slim` with compiled C-extensions for PostgreSQL.
+### 📦 2. Containerization & Infrastructure as Code (IaC)
+- **Containerization Strategy**: Multi-stage Docker builds. Frontend compiles React static bundles into a lightweight `nginx:alpine` image; backend packages `python:3.11-slim` with compiled C-extensions for PostgreSQL.
 - **Serverless Orchestration**: AWS ECS Fargate serverless cluster (`nextrole-production-cluster`) eliminating host OS patching and manual instance scaling.
 - **Comparative IaC**:
   - **Terraform** (`terraform/`): 9 modularized declarative HCL files managing VPC, IAM, S3, RDS, ALB, and ECS with `create_before_destroy` lifecycle guarantees.
-  - **CloudFormation** (`cloudformation/nextrole-stack.yaml`): Side-by-side native AWS CloudFormation stack implementation.
+  - **CloudFormation** (`cloudformation/nextrole-stack.yaml`): Native AWS CloudFormation stack implementation for complete cloud flexibility.
 
-### 🔄 Unit III: Continuous Integration & Deployment (CI/CD)
+### 🔄 3. Continuous Integration & Deployment (CI/CD)
 - **GitHub Actions Pipeline** (`.github/workflows/devsecops-ci-cd.yml`):
-  - `lint-and-test`: Automated unit testing with Pytest and ESLint.
+  - `lint-and-test`: Automated software testing with Pytest and ESLint.
   - `security-sast`: Bandit static code vulnerability analysis.
   - `secret-scan`: Gitleaks commit validation.
   - `docker-build-and-scan`: Trivy CVE container vulnerability scans.
   - `deploy-ecs`: Automated rolling deployment with zero downtime (`minimumHealthyPercent = 100`).
 - **Enterprise Jenkins Pipeline** (`Jenkinsfile`): Declarative multi-stage pipeline utilizing isolated Docker build agents and Slack/email notification hooks.
 
-### 📈 Unit IV: Monitoring & Observability
+### 📈 4. Full-Stack Monitoring & Observability
 - **Prometheus Telemetry**: Scrapes metrics on `/metrics` every 15s following the **RED Method** (Rate, Errors, Duration).
 - **Custom Business & AI Domain Metrics** (`app/core/metrics.py`):
   - `nextrole_resumes_uploaded_total{file_type}`: Resume intake counter by extension.
@@ -126,13 +126,13 @@ NextRole directly demonstrates all 6 core domains of modern DevOps and Cloud Com
 - **Proactive Alertmanager Rules** (`monitoring/prometheus/alert.rules.yml`): Alerts on error rates > 5% (`HighErrorRateAlert`) and P95 latency > 30s (`SlowAIPipeline`).
 - **Visual Dashboards**: Pre-provisioned Grafana operational dashboards (`monitoring/grafana/dashboards/nextrole-overview.json`) + AWS CloudWatch Container Insights.
 
-### 🛡️ Unit V: Shift-Left DevSecOps & Cloud Security
+### 🛡️ 5. Shift-Left DevSecOps & Security Hardening
 - **Commit-Time Secret Scanning**: Gitleaks enforces `.gitleaks.toml` rules preventing accidental check-ins of AWS credentials or API tokens.
 - **Static Application Security Testing (SAST)**: Bandit scans the Python Abstract Syntax Tree (AST) for insecure crypto, SQL injection, and unsafe deserialization.
 - **Container Vulnerability Scanning**: Trivy evaluates container OS packages and dependencies against active CVE databases.
 - **Cloud Hardening**: Strict least-privilege IAM roles, S3 Block Public Access, and AES-256 Server-Side Encryption at rest.
 
-### 💰 Unit VI: Cloud-Native & Cloud Cost Optimization
+### 💰 6. Cloud-Native Architecture & Cost Optimization
 - **12-Factor App Compliance**: Strict externalization of environment variables, stateless execution, port binding, and disposable process lifecycles.
 - **Horizontal Autoscaling**: AWS App Auto Scaling policy tracking average CPU utilization at **70%**, scaling backend tasks dynamically from **2 tasks (minimum HA)** up to **10 tasks**.
 - **S3 Glacier Storage Tiering**:
@@ -181,7 +181,7 @@ NextRole directly demonstrates all 6 core domains of modern DevOps and Cloud Com
 │   │   └── services/                # Groq LLM integration & resume parsers
 │   ├── Dockerfile                   # Python 3.11-slim container specification
 │   ├── requirements.txt             # Python production dependencies
-│   └── tests/                       # Pytest unit & integration test suite
+│   └── tests/                       # Automated test suite
 ├── terraform/                       # Modular AWS Infrastructure as Code (HCL)
 │   ├── alb.tf                       # Application Load Balancer & path routing rules
 │   ├── ecs.tf                       # ECS Fargate cluster, task definitions, & autoscaling
@@ -292,11 +292,11 @@ trivy image nextrole-backend:latest --severity HIGH,CRITICAL
 
 ---
 
-## 👥 Contributors & Academic Credits
+## 👥 Author & Maintainer
 
-- **Author**: Akash ([@akashka005](https://github.com/akashka005))
-- **Project**: NextRole Career Intelligence & DevOps Engineering Platform
-- **Coursework**: Advanced DevOps & Cloud Computing (Units I – VI)
+- **Lead Engineer**: Akash ([@akashka005](https://github.com/akashka005))
+- **Project**: NextRole Career Intelligence & Autonomous Agent Platform
+- **License**: MIT License
 
 ---
 
