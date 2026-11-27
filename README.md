@@ -296,10 +296,8 @@ trivy image nextrole-backend:latest --severity HIGH,CRITICAL
 
 - **Lead Engineer**: Akash ([@akashka005](https://github.com/akashka005))
 - **Project**: NextRole Career Intelligence & Autonomous Agent Platform
-- **License**: MIT License
 
 ---
 
 <div align="center">
-Made with ❤️ for Scalable Cloud Systems & AI Career Intelligence
 </div>
