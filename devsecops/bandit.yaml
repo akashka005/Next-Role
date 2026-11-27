@@ -1,0 +1,7 @@
+exclude_dirs:
+  - "/tests"
+  - "/venv"
+  - "/.venv"
+skips: ['B101']
+min_confidence: "MEDIUM"
+min_severity: "MEDIUM"

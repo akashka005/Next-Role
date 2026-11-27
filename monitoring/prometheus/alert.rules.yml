@@ -1,0 +1,42 @@
+groups:
+  - name: nextrole_alerts
+    rules:
+      - alert: NextRoleBackendDown
+        expr: up{job="nextrole-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          tier: backend
+        annotations:
+          summary: "NextRole FastAPI Backend is DOWN"
+          description: "No heartbeat or metrics scraped from NextRole backend for over 1 minute."
+
+      - alert: HighHttp5xxErrorRate
+        expr: (sum(rate(http_requests_total{status=~"5.."}[2m])) / sum(rate(http_requests_total[2m]))) * 100 > 5
+        for: 2m
+        labels:
+          severity: warning
+          tier: api
+        annotations:
+          summary: "High 5xx Server Error Rate (> 5%)"
+          description: "Over 5% of all HTTP requests resulted in HTTP 5xx errors in the last 2 minutes."
+
+      - alert: HighRequestLatencyP95
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 2.0
+        for: 2m
+        labels:
+          severity: warning
+          tier: performance
+        annotations:
+          summary: "High P95 API Latency (> 2.0s)"
+          description: "95th percentile response latency for NextRole API has exceeded 2 seconds."
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes{job="nextrole-backend"} > 500000000
+        for: 5m
+        labels:
+          severity: warning
+          tier: resources
+        annotations:
+          summary: "NextRole Backend High Memory Consumption"
+          description: "NextRole backend process RSS memory has exceeded 500 MB."

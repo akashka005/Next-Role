@@ -1,0 +1,226 @@
+.upl {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upl-zone {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  background: linear-gradient(145deg, #101622, #0d121c);
+  border: 2px dashed #273246;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  user-select: none;
+}
+
+.upl-zone:hover {
+  border-color: rgba(130, 153, 255, 0.5);
+  background: linear-gradient(145deg, #131a29, #0f1522);
+}
+
+.upl-dragover {
+  border-color: #8299FF !important;
+  background: rgba(130, 153, 255, 0.08) !important;
+  transform: scale(1.01);
+}
+
+.upl-roll {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #8299FF, #78B9C7, #8299FF);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.upl-dragover .upl-roll,
+.upl-ingesting .upl-roll {
+  opacity: 1;
+  animation: upl-roller-spin 1.2s linear infinite;
+}
+
+@keyframes upl-roller-spin {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.upl-page {
+  position: relative;
+  width: 52px;
+  height: 64px;
+  background: #1B2637;
+  border: 1px solid #3c4b66;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.upl-zone:hover .upl-page {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.upl-page-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  background: #273246;
+  border-bottom-left-radius: 4px;
+}
+
+.upl-page-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 60%;
+}
+
+.upl-page-line {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(161, 173, 189, 0.3);
+}
+
+.upl-page-line:first-child {
+  width: 70%;
+  background: #8299FF;
+}
+.upl-ingesting .upl-page {
+  animation: upl-suction-feed 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes upl-suction-feed {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-16px) scale(0.9) rotate(2deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(30px) scale(0.65);
+    opacity: 0;
+  }
+}
+
+.upl-tray {
+  width: 100%;
+  background: #151D2B;
+  border: 1px solid #273246;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: upl-tile-spring 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes upl-tile-spring {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.upl-file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.upl-file-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(130, 153, 255, 0.12);
+  border: 1px solid rgba(130, 153, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8299FF;
+  flex-shrink: 0;
+}
+
+.upl-snark {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(231, 121, 131, 0.12);
+  border: 1px solid rgba(231, 121, 131, 0.35);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #E77983;
+  font-size: 11px;
+  font-family: inherit;
+  line-height: 1.4;
+  animation: upl-shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes upl-shake {
+  10%, 90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%, 80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%, 50%, 70% {
+    transform: translate3d(-3px, 0, 0);
+  }
+  40%, 60% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+[data-theme="light"] .upl-zone {
+  background: linear-gradient(145deg, #F8FAFC, #EDF2F7) !important;
+  border-color: #CBD5E1 !important;
+}
+
+[data-theme="light"] .upl-zone:hover {
+  border-color: rgba(130, 153, 255, 0.7) !important;
+  background: #F1F5F9 !important;
+}
+
+[data-theme="light"] .upl-page {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .upl-page-corner {
+  background: #E2E8F0 !important;
+}
+
+[data-theme="light"] .upl-tray {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}

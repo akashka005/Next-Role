@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+*/node_modules/
+package-lock.json
+!frontend/package-lock.json
+venv/
+*/venv/
+env/
+*/env/
+.venv/
+*/.venv/
+
+# Build artifacts & static outputs
+dist/
+*/dist/
+build/
+*/build/
+frontend_dist.tar.gz
+*/frontend_dist.tar.gz
+
+# Python cache & test outputs
+__pycache__/
+*/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*/.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment files & secret keys (Strictly excluded)
+.env
+.env.*
+!.env.example
+*.env
+*/.env
+*/.env.*
+!*/.env.example
+
+# Terraform state & credentials (Strictly excluded)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+.terraform/
+*/.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+*/terraform.tfvars
+
+# Uploads & logs
+uploads/
+*/uploads/*
+!*/uploads/.gitkeep
+*.log
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

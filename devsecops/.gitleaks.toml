@@ -1,0 +1,25 @@
+title = "NextRole Secret Leak Detection"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "groq-api-key"
+description = "Detected potential Groq API Key"
+regex = '''(?i)(groq[_-]?api[_-]?key|gsk_[a-zA-Z0-9]{32,})'''
+secretGroup = 1
+keywords = ["gsk_", "groq"]
+
+[[rules]]
+id = "jwt-secret-key"
+description = "Detected hardcoded JWT Secret Key"
+regex = '''(?i)(secret[_-]?key\s*=\s*['"][a-zA-Z0-9_\-]{20,}['"])'''
+keywords = ["secret_key"]
+
+[allowlist]
+description = "Whitelisted test fixtures and documentation examples"
+paths = [
+  '''^docker-compose\.yml$''',
+  '''^\.env\.example$''',
+  '''^tests/'''
+]

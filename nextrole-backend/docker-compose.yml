@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: nextrole_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nextrole
+      POSTGRES_PASSWORD: nextrole
+      POSTGRES_DB: nextrole_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nextrole -d nextrole_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nextrole_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - DEBUG=true
+      - DATABASE_URL=postgresql+asyncpg://nextrole:nextrole@postgres:5432/nextrole_db
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - AI_PROVIDER=groq
+      - AI_MODEL=openai/gpt-oss-120b
+      - SECRET_KEY=${SECRET_KEY:-nextrole_super_secret_development_key_123456789}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./uploads:/app/uploads
+
+volumes:
+  postgres_data:

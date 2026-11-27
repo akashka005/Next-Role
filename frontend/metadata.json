@@ -1,0 +1,6 @@
+{
+  "name": "NextRole — AI Career Intelligence Platform",
+  "description": "AI career orchestration, skill gap mapping, resume tailoring, and interview battlecards for engineering talent.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
